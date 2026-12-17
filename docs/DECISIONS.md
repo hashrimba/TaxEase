@@ -26,3 +26,12 @@
 - Lock one user row while checking a password. Persist failed attempts even when the service responds with 401. A success resets the count. Five consecutive failures lock the account for 15 minutes and subsequent attempts return 423.
 - Use Spring Security's resource server with HS256, a private secret of at least 32 bytes and 30-minute bearer tokens. Verify the signature, issuer, subject, expiry and token ID. Only signup and login are public.
 - Store the revoked ID until token expiry. Remove expired entries during logout. This adds one database check per authenticated request, which makes logout immediate without HTTP sessions.
+
+## v0.4 · GST invoices
+
+- Lock the seller row before allocating a number. This works even before a counter exists. Keep a unique owner and number pair. Restart at 0001 in April, stop at 9999 and never recycle deleted numbers.
+- Snapshot the seller's state on creation. Preserve item order. A draft can move within its financial year. A change across years returns 409 to keep its number consistent.
+- Store amounts in DECIMAL(19,2). Round line values HALF_UP to paise. Split each local GST amount by rounding CGST first and subtracting it to obtain SGST. This preserves odd paise. Round the final bill to a rupee and keep the signed adjustment.
+- Lock an invoice for edits and status changes. Filter every query by authenticated owner and return 404 for a missing or foreign invoice.
+- Show up to 100 rows per page, newest invoice date first with ID as a tie breaker. Both filter dates are inclusive. Use a stable page DTO.
+- Summaries count ISSUED and PAID invoices by invoice date. Sales exclude tax. Drafts and cancellations do not represent sales.
