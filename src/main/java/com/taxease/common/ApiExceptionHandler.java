@@ -37,26 +37,54 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().body(ApiError.of(HttpStatus.BAD_REQUEST, message, request.getRequestURI()));
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    ResponseEntity<ApiError> typeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
+        return ResponseEntity.badRequest()
+                .body(ApiError.of(HttpStatus.BAD_REQUEST, "Invalid value for " + ex.getName(), request.getRequestURI()));
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
+                                                                  HttpHeaders headers, HttpStatusCode status,
+                                                                  WebRequest request) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(e -> e.getField() + " " + e.getDefaultMessage()).sorted()
+                .findFirst().orElse("Invalid request");
+        return errorResponse(headers, status, message, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex,
+                                                                  HttpHeaders headers, HttpStatusCode status,
+                                                                  WebRequest request) {
+        return errorResponse(headers, status, "Invalid JSON. Check field names, types, dates and status values.", request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(HandlerMethodValidationException ex,
+                                                                          HttpHeaders headers, HttpStatusCode status,
+                                                                          WebRequest request) {
+        return errorResponse(headers, status, "Invalid request parameter. Check the supplied values and ranges.", request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException ex,
+                                                                          HttpHeaders headers, HttpStatusCode status,
+                                                                          WebRequest request) {
+        return errorResponse(headers, status, "Missing parameter " + ex.getParameterName(), request);
+    }
+
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers,
                                                                HttpStatusCode statusCode, WebRequest request) {
         HttpStatus status = HttpStatus.valueOf(statusCode.value());
+        return errorResponse(headers, statusCode, status.getReasonPhrase(), request);
+    }
+
+    private ResponseEntity<Object> errorResponse(HttpHeaders headers, HttpStatusCode statusCode,
+                                                 String message, WebRequest request) {
+        HttpStatus status = HttpStatus.valueOf(statusCode.value());
         String path = ((ServletWebRequest) request).getRequest().getRequestURI();
-        String message = switch (ex.getClass().getSimpleName()) {
-            case "MethodArgumentNotValidException" -> ((MethodArgumentNotValidException) ex)
-                    .getBindingResult().getFieldErrors().stream()
-                    .map(e -> e.getField() + " " + e.getDefaultMessage()).sorted()
-                    .findFirst().orElse("Invalid request");
-            case "HttpMessageNotReadableException" ->
-                    "Invalid JSON. Check field names, types, dates and status values.";
-            case "MethodArgumentTypeMismatchException" ->
-                    "Invalid value for " + ((MethodArgumentTypeMismatchException) ex).getName();
-            case "HandlerMethodValidationException" ->
-                    "Invalid request parameter. Check the supplied values and ranges.";
-            case "MissingServletRequestParameterException" ->
-                    "Missing parameter " + ((MissingServletRequestParameterException) ex).getParameterName();
-            default -> status.getReasonPhrase();
-        };
         return new ResponseEntity<>(ApiError.of(status, message, path), headers, status);
     }
 
