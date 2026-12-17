@@ -35,3 +35,11 @@
 - Lock an invoice for edits and status changes. Filter every query by authenticated owner and return 404 for a missing or foreign invoice.
 - Show up to 100 rows per page, newest invoice date first with ID as a tie breaker. Both filter dates are inclusive. Use a stable page DTO.
 - Summaries count ISSUED and PAID invoices by invoice date. Sales exclude tax. Drafts and cancellations do not represent sales.
+
+## v0.5 · Annual tax
+
+- Use only the supplied exercise rules. The financial year labels a calculation. Its two years must be consecutive. It does not select new rates.
+- Accept zero salary, treat omitted other income as zero and reject negative amounts. Limit each to 16 integer digits and two decimals so their sum fits the database.
+- Subtract 75,000 once, never going below zero. Tax each 4,00,000 band separately, with the last band open. A zero income has a zero effective rate.
+- Expose the slab sum before rebate. At 11,75,000 taxable income the slab sum is 57,500 and a matching rebate makes tax zero. This reconciles page 4 with the zero shown on page 6.
+- Persist all seven slabs, amounts and the calculation time together. Return 201 for this new history record. The history endpoint is newest first and owner-only.
