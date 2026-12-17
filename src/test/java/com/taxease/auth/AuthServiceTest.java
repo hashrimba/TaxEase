@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import com.taxease.auth.dto.LoginRequest;
 import com.taxease.auth.dto.SignupRequest;
 import com.taxease.auth.entity.User;
+import com.taxease.auth.repository.RefreshTokenRepository;
 import com.taxease.auth.repository.RevokedTokenRepository;
 import com.taxease.auth.repository.UserRepository;
 import com.taxease.auth.security.JwtProperties;
@@ -62,7 +63,8 @@ class AuthServiceTest {
         when(passwords.matches("right-password", "hash")).thenReturn(true);
         // A successful login reaches token creation. It is enough here to prove the lock is cleared first.
         when(encoder.encode(any())).thenThrow(new IllegalStateException("token creation reached"));
-        AuthService service = new AuthService(users, org.mockito.Mockito.mock(RevokedTokenRepository.class), passwords,
+        AuthService service = new AuthService(users, org.mockito.Mockito.mock(RevokedTokenRepository.class),
+                org.mockito.Mockito.mock(RefreshTokenRepository.class), passwords,
                 encoder, new JwtProperties("01234567890123456789012345678901", 1800),
                 Clock.fixed(NOW, ZoneOffset.UTC));
 
@@ -73,7 +75,8 @@ class AuthServiceTest {
     }
 
     private AuthService service(UserRepository users, PasswordEncoder passwords) {
-        return new AuthService(users, org.mockito.Mockito.mock(RevokedTokenRepository.class), passwords,
+        return new AuthService(users, org.mockito.Mockito.mock(RevokedTokenRepository.class),
+                org.mockito.Mockito.mock(RefreshTokenRepository.class), passwords,
                 org.mockito.Mockito.mock(JwtEncoder.class),
                 new JwtProperties("01234567890123456789012345678901", 1800), Clock.fixed(NOW, ZoneOffset.UTC));
     }

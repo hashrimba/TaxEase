@@ -2,6 +2,7 @@ package com.taxease.auth.controller;
 
 import com.taxease.auth.dto.LoginRequest;
 import com.taxease.auth.dto.LoginResponse;
+import com.taxease.auth.dto.RefreshRequest;
 import com.taxease.auth.dto.SignupRequest;
 import com.taxease.auth.dto.UserResponse;
 import com.taxease.auth.service.AuthService;
@@ -10,6 +11,8 @@ import java.time.Instant;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,6 +35,12 @@ public class AuthController {
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
+    }
+
+    @PostMapping("/refresh")
+    public LoginResponse refresh(@AuthenticationPrincipal Long userId, Authentication authentication,
+                                 @Valid @RequestBody RefreshRequest request) {
+        return authService.refresh(userId, (Jwt) authentication.getCredentials(), request);
     }
 
     @PostMapping("/logout")
