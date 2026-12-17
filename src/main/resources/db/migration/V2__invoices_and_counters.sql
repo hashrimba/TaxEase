@@ -16,10 +16,11 @@ CREATE TABLE invoices (
     PRIMARY KEY (id),
     CONSTRAINT fk_invoice_owner FOREIGN KEY (owner_id) REFERENCES app_users(id),
     CONSTRAINT uk_invoice_owner_number UNIQUE (owner_id, invoice_number),
-    INDEX idx_invoice_owner_date (owner_id, invoice_date),
-    INDEX idx_invoice_owner_status_date (owner_id, status, invoice_date),
     CONSTRAINT chk_invoice_status CHECK (status IN ('DRAFT', 'ISSUED', 'PAID', 'CANCELLED'))
 );
+
+CREATE INDEX idx_invoice_owner_date ON invoices (owner_id, invoice_date);
+CREATE INDEX idx_invoice_owner_status_date ON invoices (owner_id, status, invoice_date);
 
 CREATE TABLE invoice_items (
     id BIGINT NOT NULL AUTO_INCREMENT,
