@@ -13,6 +13,8 @@ import com.taxease.auth.repository.RevokedTokenRepository;
 import com.taxease.auth.repository.UserRepository;
 import com.taxease.auth.security.JwtProperties;
 import com.taxease.common.ApiException;
+import io.github.resilience4j.ratelimiter.RequestNotPermitted;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -71,6 +73,7 @@ public class AuthService {
         }
     }
 
+    @RateLimiter(name = "login", fallbackMethod = "rateLimitFallback")
     @Transactional(noRollbackFor = ApiException.class)
     public LoginResponse login(LoginRequest request) {
         Instant now = clock.instant();
@@ -88,6 +91,10 @@ public class AuthService {
         }
         user.clearLoginFailures();
         return responseFor(user, now);
+    }
+
+    private LoginResponse rateLimitFallback(LoginRequest request, RequestNotPermitted exception) {
+        throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Too many login attempts");
     }
 
     @Transactional
