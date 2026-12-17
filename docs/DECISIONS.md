@@ -18,3 +18,11 @@
 - Every error has timestamp, status, error, message and path. MVC exceptions keep their HTTP status and headers. Unexpected exceptions get a generic response.
 - Return a single field error in a predictable order. Never reflect passwords or an entire rejected input.
 - Validate the same uppercase state codes at signup and on invoices. Use one spelling per place so an alias cannot change the GST split. The list in StateCode is an application convention for this exercise.
+
+## v0.3 · Accounts
+
+- Store email in lowercase with a unique database constraint. A duplicate returns 409 even if two signup requests arrive together.
+- Use BCrypt and a 72-byte UTF-8 limit. Never serialize the password hash. The public profile is a separate DTO.
+- Lock one user row while checking a password. Persist failed attempts even when the service responds with 401. A success resets the count. Five consecutive failures lock the account for 15 minutes and subsequent attempts return 423.
+- Use Spring Security's resource server with HS256, a private secret of at least 32 bytes and 30-minute bearer tokens. Verify the signature, issuer, subject, expiry and token ID. Only signup and login are public.
+- Store the revoked ID until token expiry. Remove expired entries during logout. This adds one database check per authenticated request, which makes logout immediate without HTTP sessions.
