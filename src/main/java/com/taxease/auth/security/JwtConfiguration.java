@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import com.nimbusds.jose.proc.SecurityContext;

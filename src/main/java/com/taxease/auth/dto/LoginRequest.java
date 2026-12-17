@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.dto;
 
 import jakarta.validation.constraints.Email;
 import java.nio.charset.StandardCharsets;

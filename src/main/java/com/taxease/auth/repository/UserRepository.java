@@ -1,5 +1,6 @@
-package com.taxease.auth;
+package com.taxease.auth.repository;
 
+import com.taxease.auth.entity.User;
 import jakarta.persistence.LockModeType;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

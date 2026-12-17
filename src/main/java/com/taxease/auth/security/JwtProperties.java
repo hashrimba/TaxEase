@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.security;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

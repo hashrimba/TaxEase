@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.security;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;

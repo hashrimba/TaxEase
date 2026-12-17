@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

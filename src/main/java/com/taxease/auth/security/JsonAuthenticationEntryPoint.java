@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.taxease.common.ApiError;

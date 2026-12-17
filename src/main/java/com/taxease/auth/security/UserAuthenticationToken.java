@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.security;
 
 import java.util.Collection;
 import org.springframework.security.authentication.AbstractAuthenticationToken;

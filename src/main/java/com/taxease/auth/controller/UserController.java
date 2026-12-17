@@ -1,5 +1,7 @@
-package com.taxease.auth;
+package com.taxease.auth.controller;
 
+import com.taxease.auth.dto.UserResponse;
+import com.taxease.auth.service.AuthService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

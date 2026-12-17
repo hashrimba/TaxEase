@@ -1,4 +1,4 @@
-package com.taxease.auth;
+package com.taxease.auth.dto;
 
 import com.taxease.common.StateCode;
 import java.nio.charset.StandardCharsets;

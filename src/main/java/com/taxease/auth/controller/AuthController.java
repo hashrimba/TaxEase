@@ -1,5 +1,10 @@
-package com.taxease.auth;
+package com.taxease.auth.controller;
 
+import com.taxease.auth.dto.LoginRequest;
+import com.taxease.auth.dto.LoginResponse;
+import com.taxease.auth.dto.SignupRequest;
+import com.taxease.auth.dto.UserResponse;
+import com.taxease.auth.service.AuthService;
 import jakarta.validation.Valid;
 import java.time.Instant;
 import org.springframework.http.HttpStatus;
