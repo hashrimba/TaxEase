@@ -1,5 +1,6 @@
 package com.taxease.auth.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Email;
 import java.nio.charset.StandardCharsets;
 import jakarta.validation.constraints.AssertTrue;
@@ -13,6 +14,7 @@ public record LoginRequest(
         email = email == null ? null : email.trim();
     }
 
+    @JsonIgnore
     @AssertTrue(message = "must be at most 72 UTF-8 bytes")
     public boolean isPasswordWithinBcryptLimit() {
         return password == null || password.getBytes(StandardCharsets.UTF_8).length <= 72;
