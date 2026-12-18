@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="843" viewBox="0 0 1180 843" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow142F48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142F48" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow51667A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#51667A" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">Save an estimate and retrieve history</title>
+<desc id="desc">Each request saves a new result. History uses the stored breakdown without recalculating it.</desc>
+<rect width="1180" height="843" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Save an estimate and retrieve history</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  SEQUENCE</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="29.0" y="103" width="216" height="55" rx="8" stroke="#142F48" fill="#E8EFF5" stroke-width="1.5"/>
+<text x="137" y="137.27" text-anchor="middle" font-size="21" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Client</text>
+<polyline points="137,159 137,811" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="125,811 149,811" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="331.0" y="103" width="216" height="55" rx="8" stroke="#20559A" fill="#E8F1FF" stroke-width="1.5"/>
+<text x="439" y="137.27" text-anchor="middle" font-size="21" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TaxService</text>
+<polyline points="439,159 439,811" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="427,811 451,811" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="633.0" y="103" width="216" height="55" rx="8" stroke="#61458F" fill="#F1ECFC" stroke-width="1.5"/>
+<text x="741" y="137.27" text-anchor="middle" font-size="21" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TaxCalculator</text>
+<polyline points="741,159 741,811" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="729,811 753,811" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="935.0" y="103" width="216" height="55" rx="8" stroke="#006D65" fill="#DDF5EF" stroke-width="1.5"/>
+<text x="1043" y="137.27" text-anchor="middle" font-size="21" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">MySQL</text>
+<polyline points="1043,159 1043,811" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="1031,811 1055,811" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="176.9090625" y="176" width="222.181875" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="288.0" y="197.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">POST /api/tax/calculate</text>
+<polyline points="137,212 439,212" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow142F48)"/>
+<rect x="463.419609375" y="239" width="253.16078124999999" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="590.0" y="260.57" text-anchor="middle" font-size="19" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Income, year and relief flag</text>
+<polyline points="439,275 741,275" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow20559A)"/>
+<rect x="28" y="304" width="1124" height="47" rx="7" stroke="none" fill="#F1ECFC" stroke-width="1.6"/>
+<text x="590" y="333.9" text-anchor="middle" font-size="18.5" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Apply the deduction, seven bands, rebate and cess. Optional relief may reduce the final bill.</text>
+<rect x="469.7534375" y="365" width="240.493125" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="590.0" y="386.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Estimate and seven slabs</text>
+<polyline points="741,401 439,401" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="531.5291406250001" y="428" width="418.94171874999995" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="741.0" y="449.57" text-anchor="middle" font-size="19" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Commit the calculation and all seven slab rows</text>
+<polyline points="439,464 1043,464" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow20559A)"/>
+<rect x="186.757890625" y="491" width="202.48421875000003" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="288.0" y="512.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">201   Saved estimate</text>
+<polyline points="439,527 137,527" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="192.75921875" y="554" width="190.4815625" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="288.0" y="575.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">GET /api/tax/history</text>
+<polyline points="137,590 439,590" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow142F48)"/>
+<rect x="537.151953125" y="617" width="407.69609375" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="741.0" y="638.57" text-anchor="middle" font-size="19" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Fetch this seller’s estimates and saved bands</text>
+<polyline points="439,653 1043,653" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow20559A)"/>
+<rect x="627.1065625" y="680" width="227.786875" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="741.0" y="701.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Newest calculations first</text>
+<polyline points="1043,716 439,716" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="194.68" y="743" width="186.64000000000001" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="288.0" y="764.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">200   Saved history</text>
+<polyline points="439,779 137,779" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+</svg>

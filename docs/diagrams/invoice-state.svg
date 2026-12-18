@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="591" viewBox="0 0 1180 591" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow006D65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#006D65" stroke-width="1.5"/></marker>
+<marker id="arrow51667A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#51667A" stroke-width="1.5"/></marker>
+<marker id="arrowA14617" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#A14617" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">Which changes affect monthly sales?</title>
+<desc id="desc">Drafts may be replaced or deleted. Only an issued invoice can become paid or cancelled. Only issued and paid invoices contribute to the month of their invoice date.</desc>
+<rect width="1180" height="591" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Which changes affect monthly sales?</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  INVOICE STATES</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="28" y="215" width="280" height="130" rx="11" stroke="#142F48" fill="#E8EFF5" stroke-width="1.7"/>
+<text x="168.0" y="258.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">DRAFT</text>
+<text x="168.0" y="290.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Editable within the year</text>
+<text x="168.0" y="316.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Excluded from sales</text>
+<rect x="452" y="215" width="280" height="130" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="592.0" y="258.96" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">ISSUED</text>
+<text x="592.0" y="290.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Details locked</text>
+<text x="592.0" y="316.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Counted in sales</text>
+<rect x="872" y="106" width="280" height="130" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="1012.0" y="149.96" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PAID</text>
+<text x="1012.0" y="181.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Terminal state</text>
+<text x="1012.0" y="207.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Still counted once</text>
+<rect x="872" y="325" width="280" height="130" rx="11" stroke="#A14617" fill="#FFF0E5" stroke-width="1.7"/>
+<text x="1012.0" y="368.96" text-anchor="middle" font-size="23" fill="#A14617" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">CANCELLED</text>
+<text x="1012.0" y="400.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Terminal state</text>
+<text x="1012.0" y="426.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Excluded from sales</text>
+<polyline points="310,280 450,280" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<text x="380" y="265.23" text-anchor="middle" font-size="18" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Issue</text>
+<polyline points="734,280 802,280 802,171 870,171" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<text x="801" y="153.23" text-anchor="middle" font-size="18" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Pay</text>
+<polyline points="802,280 802,390 870,390" fill="none" stroke="#A14617" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrowA14617)"/>
+<text x="752" y="375.23" text-anchor="middle" font-size="18" fill="#A14617" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Cancel</text>
+<rect x="28" y="405" width="555" height="54" rx="7" stroke="#51667A" fill="#F5F8FB" stroke-width="1.6" stroke-dasharray="9 7"/>
+<text x="305" y="438.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">DELETE removes the draft. Its number stays used.</text>
+<polyline points="168,347 168,403" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="28" y="495" width="1124" height="65" rx="8" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590.0" y="534.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">The report uses the invoice date and current status. Cancelling an April invoice in May changes April’s report.</text>
+</svg>

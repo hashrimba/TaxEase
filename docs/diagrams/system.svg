@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="622" viewBox="0 0 1180 622" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow006D65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#006D65" stroke-width="1.5"/></marker>
+<marker id="arrow142F48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142F48" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow51667A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#51667A" stroke-width="1.5"/></marker>
+<marker id="arrow61458F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#61458F" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">How a protected request reaches MySQL</title>
+<desc id="desc">The client sends a JWT. Security checks the token and its revocation status. MVC routes the request to one of three features in the same process. Each service uses the shared database.</desc>
+<rect width="1180" height="622" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">How a protected request reaches MySQL</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  COMPONENTS</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="28" y="107" width="258" height="95" rx="11" stroke="#142F48" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="157.0" y="147.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">API client</text>
+<text x="157.0" y="179.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Browser or Postman</text>
+<rect x="392" y="107" width="375" height="95" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="579.5" y="147.96" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Spring Security</text>
+<text x="579.5" y="179.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Verify JWT and read revoked IDs</text>
+<rect x="872" y="107" width="280" height="95" rx="11" stroke="#142F48" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="1012.0" y="147.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Spring MVC</text>
+<text x="1012.0" y="179.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Bind and validate input</text>
+<polyline points="287,155 390,155" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow51667A)"/>
+<text x="339" y="140.88" text-anchor="middle" font-size="17" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Bearer</text>
+<polyline points="769,155 870,155" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow51667A)"/>
+<text x="819" y="140.88" text-anchor="middle" font-size="17" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">User ID</text>
+<rect x="82" y="248" width="1070" height="233" rx="14" stroke="#BBCCD9" fill="#F5F8FB" stroke-width="1.5"/>
+<text x="107" y="283.54" text-anchor="start" font-size="16" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">SPRING BOOT</text>
+<polyline points="1012,203 1012,277 627,277 627,318" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow142F48)"/>
+<polyline points="627,277 268,277 268,318" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow142F48)"/>
+<polyline points="1012,277 1012,318" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow142F48)"/>
+<rect x="107" y="320" width="322" height="125" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="268.0" y="361.46" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Accounts</text>
+<text x="268.0" y="393.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">AuthService</text>
+<text x="268.0" y="419.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Profile, rotation and logout</text>
+<polyline points="268.0,446 268.0,521" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<rect x="468" y="320" width="318" height="125" rx="11" stroke="#20559A" fill="#E8F1FF" stroke-width="1.7"/>
+<text x="627.0" y="361.46" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Invoicing</text>
+<text x="627.0" y="393.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">InvoiceService</text>
+<text x="627.0" y="419.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">GST, lifecycle and reports</text>
+<polyline points="627.0,446 627.0,521" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow20559A)"/>
+<rect x="826" y="320" width="302" height="125" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="977.0" y="361.46" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Annual tax</text>
+<text x="977.0" y="393.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">TaxService</text>
+<text x="977.0" y="419.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Estimates and history</text>
+<polyline points="977.0,446 977.0,521" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<polyline points="491,203 491,233 45,233 45,557 80,557" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="8 7" marker-end="url(#arrow006D65)"/>
+<text x="223" y="221.54" text-anchor="middle" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Revocation lookup</text>
+<rect x="82" y="523" width="1070" height="72" rx="10" stroke="none" fill="#142F48" stroke-width="1.6"/>
+<text x="110" y="567.65" text-anchor="start" font-size="25" fill="#FFFFFF" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">MySQL 8.4</text>
+<text x="1122" y="565.92" text-anchor="end" font-size="20" fill="#FFFFFF" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Spring Data JPA     /     8 application tables     /     Flyway V1–V5</text>
+</svg>

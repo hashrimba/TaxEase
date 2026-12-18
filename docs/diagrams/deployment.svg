@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="605" viewBox="0 0 1180 605" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow006D65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#006D65" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow51667A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#51667A" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">Local deployment</title>
+<desc id="desc">Host port 8080 maps to the API container. MySQL stays internal to the Compose network. A volume persists the database when containers stop.</desc>
+<rect width="1180" height="605" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Local deployment</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  DOCKER COMPOSE</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<text x="28" y="131.88" text-anchor="start" font-size="17" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">HOST</text>
+<rect x="28" y="173" width="245" height="132" rx="11" stroke="#142F48" fill="#E8EFF5" stroke-width="1.7"/>
+<text x="150.5" y="217.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Local client</text>
+<text x="150.5" y="249.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">127.0.0.1:8080</text>
+<text x="150.5" y="275.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Swagger or Postman</text>
+<rect x="349" y="109" width="803" height="388" rx="13" stroke="#BBCCD9" fill="#F5F8FB" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="376" y="146.54" text-anchor="start" font-size="16" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">COMPOSE NETWORK</text>
+<rect x="376" y="173" width="308" height="132" rx="11" stroke="#20559A" fill="#E8F1FF" stroke-width="1.7"/>
+<text x="530.0" y="217.96" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">app  /  Java 17</text>
+<text x="530.0" y="249.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Spring Boot executable JAR</text>
+<text x="530.0" y="275.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">0.0.0.0:8080</text>
+<rect x="815" y="173" width="309" height="132" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="969.5" y="217.96" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">mysql  /  8.4</text>
+<text x="969.5" y="249.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">taxease schema</text>
+<text x="969.5" y="275.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">mysql:3306</text>
+<polyline points="274,244 374,244" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow51667A)"/>
+<text x="324" y="229.54" text-anchor="middle" font-size="16" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">HTTP</text>
+<polyline points="685,244 813,244" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow20559A)"/>
+<text x="750" y="227.88" text-anchor="middle" font-size="17" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">JDBC + TLS</text>
+<polyline points="970,307 970,365" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<rect x="815" y="367" width="309" height="101" rx="11" stroke="#006D65" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="969.5" y="410.96" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">mysql-data</text>
+<text x="969.5" y="442.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">/var/lib/mysql</text>
+<rect x="376" y="367" width="308" height="101" rx="11" stroke="#20559A" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="530.0" y="410.96" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">App health check</text>
+<text x="530.0" y="442.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">GET /api/users/me → 401</text>
+<polyline points="531,366 531,307" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="8 7" marker-end="url(#arrow20559A)"/>
+<rect x="28" y="367" width="245" height="101" rx="11" stroke="#142F48" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="150.5" y="410.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Local .env</text>
+<text x="150.5" y="442.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Compose reads settings</text>
+<polyline points="273,399 311,399 311,330 437,330 437,307" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.4" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="28" y="520" width="1124" height="58" rx="8" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590.0" y="555.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">MySQL accepts SELECT 1    →    Flyway migrates    →    Hibernate validates    →    The API serves requests</text>
+</svg>

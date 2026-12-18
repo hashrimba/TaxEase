@@ -1,77 +1,102 @@
-# Try the API
+# API Guide and Worked Examples
 
-Import [the Postman collection](../postman/TaxEase.postman_collection.json) and choose **Run collection** in the listed order. It targets `http://127.0.0.1:8080`. Each run creates a synthetic seller, two invoices and three calculations, then deletes one draft. Use a disposable local database.
+[Home](../README.md) · [Architecture](ARCHITECTURE.md) · [Swagger UI](http://localhost:8080/swagger-ui/index.html) · [Postman Collection](../postman/TaxEase.postman_collection.json)
 
-The runner generates credentials and keeps tokens in variables scoped to the run. No personal data or API keys are needed. For individual requests outside the runner, use your own signup and login, then supply `Authorization: Bearer <accessToken>`. Send JSON bodies with `Content-Type: application/json`.
+All endpoints expect `Content-Type: application/json`. Protected endpoints require `Authorization: Bearer <accessToken>`.
 
-## Routes
+## Accounts and Sessions
 
-| Method | Path | Successful result |
+| Method | Path | Auth | Success |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/signup` | No | `201` with `UserResponse` |
+| `POST` | `/api/auth/login` | No | `200` with `accessToken`, `refreshToken`, `user` |
+| `GET` | `/api/users/me` | Yes | `200` with `UserResponse` |
+| `POST` | `/api/auth/refresh` | Yes | `200` with rotated `accessToken` + `refreshToken` |
+| `POST` | `/api/auth/logout` | Yes | `204 No Content` (revokes `jti` + refresh pair) |
+
+### Register and log in
+```json
+// POST /api/auth/signup
+{
+  "fullName": "Asha Rao",
+  "email": "asha@example.com",
+  "password": "Password@123",
+  "stateCode": "MH"
+}
+```
+```json
+// POST /api/auth/login
+{
+  "email": "asha@example.com",
+  "password": "Password@123"
+}
+```
+
+### Rotate before expiry
+Send the active `Authorization: Bearer <accessToken>` header and current `refreshToken`:
+```json
+// POST /api/auth/refresh
+{
+  "refreshToken": "<REFRESH_TOKEN>"
+}
+```
+
+## Invoices and Monthly Sales
+
+| Method | Path | Success |
 | --- | --- | --- |
-| POST | `/api/auth/signup` | 201 with public user details |
-| POST | `/api/auth/login` | 200 with a 30-minute JWT, refresh token and user |
-| GET | `/api/users/me` | 200 with the signed-in profile |
-| POST | `/api/auth/refresh` | 200 with a new pair. Send the current bearer and a body containing `refreshToken` |
-| POST | `/api/auth/logout` | 204. The pair stops working immediately |
-| POST | `/api/invoices` | 201 with the draft number, line amounts and totals |
-| GET | `/api/invoices` | 200 with `content` and `page` |
-| GET | `/api/invoices/{id}` | 200 with invoice details |
-| PUT | `/api/invoices/{id}` | 200 after replacing draft fields and items |
-| DELETE | `/api/invoices/{id}` | 204 after removing a draft |
-| PATCH | `/api/invoices/{id}/status` | 200 with the new status |
-| GET | `/api/invoices/summary?month=2026-04` | 200 with counts, taxable sales and three GST components |
-| POST | `/api/tax/calculate` | 201 with a saved calculation and seven slabs |
-| GET | `/api/tax/history` | 200 with the user's calculations, newest first |
+| `POST` | `/api/invoices` | `201` with `DRAFT` invoice and generated number |
+| `GET` | `/api/invoices` | `200` paged (`page`, `size`, `status`, `from`, `to`) |
+| `GET` | `/api/invoices/{id}` | `200` invoice with item breakdown |
+| `PUT` | `/api/invoices/{id}` | `200` updated `DRAFT` invoice |
+| `DELETE` | `/api/invoices/{id}` | `204 No Content` (`DRAFT` only) |
+| `PATCH` | `/api/invoices/{id}/status` | `200` transitioned status (`ISSUED`, `PAID`, `CANCELLED`) |
+| `GET` | `/api/invoices/summary?month=2026-04` | `200` count, `totalSales`, `totalCgst`, `totalSgst`, `totalIgst` |
 
-For the generated OpenAPI JSON, open `GET /v3/api-docs` (or Swagger UI at `/swagger-ui/index.html`). Signup, login, OpenAPI docs and Swagger UI are public; all other endpoints require `Authorization: Bearer <accessToken>`. Renew before expiry. Once the access token expires, sign in again.
-
-## Example invoice
-
-A seller in MH submits this body to `POST /api/invoices`.
-
+### Create the sample bill
+Seller in `MH` creating an invoice dated `2026-04-01`:
 ```json
 {
   "customerName": "Maple Stationery",
   "customerStateCode": "MH",
   "invoiceDate": "2026-04-01",
   "items": [
-    {"description": "Laptop", "quantity": 2, "unitPrice": 50000, "gstRate": 18, "discountPercent": 10},
-    {"description": "Mouse", "quantity": 5, "unitPrice": 499, "gstRate": 5}
+    { "description": "Laptop", "quantity": 2, "unitPrice": 50000, "gstRate": 18, "discountPercent": 10 },
+    { "description": "Mouse", "quantity": 5, "unitPrice": 499, "gstRate": 5 }
   ]
 }
 ```
 
-| Customer | Taxable sales | CGST | SGST | IGST | Round off | Total |
+| Customer State | SubTotal | CGST | SGST | IGST | Round Off | Grand Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MH | 92,495.00 | 8,162.38 | 8,162.37 | 0.00 | +0.25 | 1,08,820.00 |
-| KA | 92,495.00 | 0.00 | 0.00 | 16,324.75 | +0.25 | 1,08,820.00 |
+| `MH` (intra-state) | `92,495.00` | `8,162.38` | `8,162.37` | `0.00` | `+0.25` | `1,08,820.00` |
+| `KA` (inter-state) | `92,495.00` | `0.00` | `0.00` | `16,324.75` | `+0.25` | `1,08,820.00` |
 
-Supply 1–100 items. Quantity is a whole number from 1 through 10,00,000. Unit price is positive with up to 11 integer digits and two decimals. GST rates are 0, 5, 12, 18 and 28. Discount defaults to 0 and can reach 100 percent. The seller state comes from signup. See [the accepted two-letter codes](../src/main/java/com/taxease/common/StateCode.java).
-
-Filter the invoice list with `?page=0&size=20&status=ISSUED&from=2026-04-01&to=2026-04-30`. All filters are optional. Page numbering starts at zero. Size defaults to 20 and tops out at 100. Both date boundaries are inclusive.
-
-Use the same body for a draft replacement. To issue it, send `{"status":"ISSUED"}` to the status route. Then send either `PAID` or `CANCELLED` in that field. Only issued and paid invoices count toward sales.
-
-## Example tax request
-
+### Issue the bill and check April sales
 ```json
-{"grossSalary":1800000,"otherIncome":50000,"financialYear":"2026-27"}
+// PATCH /api/invoices/{id}/status
+{ "status": "ISSUED" }
 ```
+`GET /api/invoices/summary?month=2026-04` aggregates all `ISSUED` and `PAID` invoices for that month.
 
-After the 75,000 deduction, taxable income is 17,75,000. The seven bands contribute 0, 20,000, 40,000, 60,000, 35,000, 0 and 0. The result is 1,55,000 plus 6,200 cess, or **1,61,200**. Monthly TDS is 13,433.33 and the effective rate is 8.71%.
+## Annual Tax and History
 
-Omit `otherIncome` to use zero. Each successful calculation adds a history entry. The exercise uses fixed rates for every year.
-
-## When something goes wrong
-
-A duplicate email returns 409. Wrong credentials return 401. Five failures lock the account for 15 minutes and a subsequent attempt returns 423. Exceeding 60 login attempts from one IP in a minute returns 429. Invalid input returns 400. An edit to an issued invoice returns 409. A missing or foreign invoice returns 404.
+| Method | Path | Success |
+| --- | --- | --- |
+| `POST` | `/api/tax/calculate` | `201` with slab breakdown, rebate, cess, total tax, TDS |
+| `GET` | `/api/tax/history` | `200` saved calculations (newest first) |
 
 ```json
+// POST /api/tax/calculate
 {
-  "timestamp": "2026-04-01T10:00:00Z",
-  "status": 404,
-  "error": "Not Found",
-  "message": "Invoice was not found",
-  "path": "/api/invoices/42"
+  "grossSalary": 1800000,
+  "otherIncome": 50000,
+  "financialYear": "2026-27"
 }
 ```
+Expected result: `taxableIncome = 17,75,000`, `slabTax = 1,55,000`, `cess = 6,200`, `totalTax = 1,61,200`, `monthlyTds = 13,433.33`, `effectiveTaxRate = 8.71`.
+
+## End the Session and Interpret Errors
+
+- `POST /api/auth/logout` returns `204` and invalidates the access `jti` + paired refresh token immediately.
+- **Common status codes**: `400` validation/bad JSON/future date/invalid `gstRate`, `401` invalid credentials or revoked/expired JWT, `404` missing or another user's invoice, `409` duplicate email or editing a non-`DRAFT` invoice, `423` account locked after 5 failed logins (15 minutes), `429` login rate limit exceeded.

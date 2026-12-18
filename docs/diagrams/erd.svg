@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="868" viewBox="0 0 1310 868" role="img" aria-labelledby="title desc">
+<defs>
+</defs>
+<title id="title">Seller data and token records</title>
+<desc id="desc">Each child row references one parent. A parent may have many children. The dashed link between refresh and revocation records compares token IDs without a database foreign key.</desc>
+<rect width="1310" height="868" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Seller data and token records</text>
+<text x="1280" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  LOGICAL ERD</text>
+<polyline points="28,78 1282,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="369" y="102" width="570" height="159" rx="9" stroke="#142F48" fill="#FFFFFF" stroke-width="2"/>
+<rect x="371" y="104" width="566" height="46" rx="7" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="383" y="134.27" text-anchor="start" font-size="21" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">app_users</text>
+<text x="383" y="177.54" text-anchor="start" font-size="16" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="446" y="178.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="383" y="210.54" text-anchor="start" font-size="16" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">UK</text>
+<text x="446" y="211.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">email</text>
+<text x="446" y="244.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">state_code, failed_attempts, locked_until</text>
+<polyline points="428,262 428,293 178,293 178,339" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="419,270 437,270" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="419,277 437,277" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="168,337 178,320 188,337" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="178" cy="312" r="6" fill="#FFFFFF" stroke="#006D65" stroke-width="1.8"/>
+<polyline points="550,262 550,293 496,293 496,339" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="541,270 559,270" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="541,277 559,277" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="486,337 496,320 506,337" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="496" cy="312" r="6" fill="#FFFFFF" stroke="#20559A" stroke-width="1.8"/>
+<polyline points="754,262 754,293 814,293 814,339" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="745,270 763,270" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="745,277 763,277" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="804,337 814,320 824,337" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="814" cy="312" r="6" fill="#FFFFFF" stroke="#20559A" stroke-width="1.8"/>
+<polyline points="876,262 876,293 1132,293 1132,339" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="867,270 885,270" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="867,277 885,277" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="1122,337 1132,320 1142,337" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="1132" cy="312" r="6" fill="#FFFFFF" stroke="#61458F" stroke-width="1.8"/>
+<rect x="28" y="339" width="300" height="225" rx="9" stroke="#006D65" fill="#FFFFFF" stroke-width="2"/>
+<rect x="30" y="341" width="296" height="46" rx="7" stroke="none" fill="#DDF5EF" stroke-width="1.6"/>
+<text x="42" y="371.27" text-anchor="start" font-size="21" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">refresh_tokens</text>
+<text x="42" y="414.54" text-anchor="start" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="105" y="415.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="42" y="447.54" text-anchor="start" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="105" y="448.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">user_id</text>
+<text x="42" y="480.54" text-anchor="start" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">UK</text>
+<text x="105" y="481.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">token_hash</text>
+<text x="42" y="513.54" text-anchor="start" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">UK</text>
+<text x="105" y="514.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">access_id</text>
+<text x="105" y="547.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">used_at, expires_at</text>
+<rect x="346" y="339" width="300" height="192" rx="9" stroke="#20559A" fill="#FFFFFF" stroke-width="2"/>
+<rect x="348" y="341" width="296" height="46" rx="7" stroke="none" fill="#E8F1FF" stroke-width="1.6"/>
+<text x="360" y="371.27" text-anchor="start" font-size="21" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">invoice_counters</text>
+<text x="360" y="414.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="423" y="415.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="360" y="447.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="423" y="448.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">owner_id</text>
+<text x="423" y="481.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">financial_year</text>
+<text x="423" y="514.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">next_sequence</text>
+<rect x="664" y="339" width="300" height="225" rx="9" stroke="#20559A" fill="#FFFFFF" stroke-width="2"/>
+<rect x="666" y="341" width="296" height="46" rx="7" stroke="none" fill="#E8F1FF" stroke-width="1.6"/>
+<text x="678" y="371.27" text-anchor="start" font-size="21" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">invoices</text>
+<text x="678" y="414.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="741" y="415.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="678" y="447.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="741" y="448.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">owner_id</text>
+<text x="741" y="481.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">invoice_number</text>
+<text x="741" y="514.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">invoice_date, status</text>
+<text x="741" y="547.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">sub_total, grand_total</text>
+<rect x="982" y="339" width="300" height="225" rx="9" stroke="#61458F" fill="#FFFFFF" stroke-width="2"/>
+<rect x="984" y="341" width="296" height="46" rx="7" stroke="none" fill="#F1ECFC" stroke-width="1.6"/>
+<text x="996" y="371.27" text-anchor="start" font-size="21" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">tax_calculations</text>
+<text x="996" y="414.54" text-anchor="start" font-size="16" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="1059" y="415.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="996" y="447.54" text-anchor="start" font-size="16" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="1059" y="448.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">owner_id</text>
+<text x="1059" y="481.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">financial_year</text>
+<text x="1059" y="514.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">slab_tax, total_tax</text>
+<text x="1059" y="547.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">marginal_relief</text>
+<polyline points="814,565 814,633" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="805,573 823,573" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="805,580 823,580" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="804,631 814,614 824,631" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="814" cy="606" r="6" fill="#FFFFFF" stroke="#20559A" stroke-width="1.8"/>
+<polyline points="1132,565 1132,633" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.2"/>
+<polyline points="1123,573 1141,573" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="1123,580 1141,580" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<polyline points="1122,631 1132,614 1142,631" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="1132" cy="606" r="6" fill="#FFFFFF" stroke="#61458F" stroke-width="1.8"/>
+<polyline points="178,565 178,633" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7"/>
+<text x="192" y="604.88" text-anchor="start" font-size="17" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">access_id = jti</text>
+<rect x="28" y="633" width="300" height="126" rx="9" stroke="#006D65" fill="#FFFFFF" stroke-width="2"/>
+<rect x="30" y="635" width="296" height="46" rx="7" stroke="none" fill="#DDF5EF" stroke-width="1.6"/>
+<text x="42" y="665.27" text-anchor="start" font-size="21" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">revoked_tokens</text>
+<text x="42" y="708.54" text-anchor="start" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="105" y="709.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">jti</text>
+<text x="105" y="742.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">expires_at</text>
+<rect x="664" y="633" width="300" height="159" rx="9" stroke="#20559A" fill="#FFFFFF" stroke-width="2"/>
+<rect x="666" y="635" width="296" height="46" rx="7" stroke="none" fill="#E8F1FF" stroke-width="1.6"/>
+<text x="678" y="665.27" text-anchor="start" font-size="21" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">invoice_items</text>
+<text x="678" y="708.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="741" y="709.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="678" y="741.54" text-anchor="start" font-size="16" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="741" y="742.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">invoice_id</text>
+<text x="741" y="775.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">sort_order, gst_amount</text>
+<rect x="982" y="633" width="300" height="159" rx="9" stroke="#61458F" fill="#FFFFFF" stroke-width="2"/>
+<rect x="984" y="635" width="296" height="46" rx="7" stroke="none" fill="#F1ECFC" stroke-width="1.6"/>
+<text x="996" y="665.27" text-anchor="start" font-size="21" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">tax_calculation_slabs</text>
+<text x="996" y="708.54" text-anchor="start" font-size="16" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PK</text>
+<text x="1059" y="709.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">id</text>
+<text x="996" y="741.54" text-anchor="start" font-size="16" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">FK</text>
+<text x="1059" y="742.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">calculation_id</text>
+<text x="1059" y="775.23" text-anchor="start" font-size="18" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">slab_order, rate, tax</text>
+<rect x="346" y="569" width="300" height="223" rx="10" stroke="none" fill="#F5F8FB" stroke-width="1.6"/>
+<text x="363" y="597.88" text-anchor="start" font-size="17" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">READ THE CONNECTORS</text>
+<text x="363" y="630.88" text-anchor="start" font-size="17" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Double bar   Exactly one</text>
+<text x="363" y="663.88" text-anchor="start" font-size="17" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Circle + fork   Zero or more</text>
+<text x="363" y="696.88" text-anchor="start" font-size="17" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Solid   Foreign key</text>
+<text x="363" y="729.88" text-anchor="start" font-size="17" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Dashed   ID match only</text>
+<text x="363" y="762.88" text-anchor="start" font-size="17" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">UK   Unique column</text>
+<text x="655" y="841.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Selected columns only. Composite keys and every stored field are listed in the data model.</text>
+</svg>

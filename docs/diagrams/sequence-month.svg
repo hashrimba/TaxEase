@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="654" viewBox="0 0 1180 654" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow142F48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142F48" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow51667A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#51667A" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">Aggregate sales for one month</title>
+<desc id="desc">The report aggregates whole invoices by date, seller and current status. It is independent of listing pagination.</desc>
+<rect width="1180" height="654" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Aggregate sales for one month</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  SEQUENCE</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="29.0" y="103" width="262" height="55" rx="8" stroke="#142F48" fill="#E8EFF5" stroke-width="1.5"/>
+<text x="160" y="137.27" text-anchor="middle" font-size="21" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Client</text>
+<polyline points="160,159 160,622" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="148,622 172,622" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="459.0" y="103" width="262" height="55" rx="8" stroke="#20559A" fill="#E8F1FF" stroke-width="1.5"/>
+<text x="590" y="137.27" text-anchor="middle" font-size="21" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">InvoiceService</text>
+<polyline points="590,159 590,622" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="578,622 602,622" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="889.0" y="103" width="262" height="55" rx="8" stroke="#006D65" fill="#DDF5EF" stroke-width="1.5"/>
+<text x="1020" y="137.27" text-anchor="middle" font-size="21" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">MySQL</text>
+<polyline points="1020,159 1020,622" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="2.1" stroke-dasharray="8 7"/>
+<polyline points="1008,622 1032,622" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="174.94156249999997" y="176" width="400.11687500000005" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="375.0" y="197.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">GET /api/invoices/summary?month=2026-04</text>
+<polyline points="160,212 590,212" fill="none" stroke="#142F48" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow142F48)"/>
+<rect x="28" y="241" width="1124" height="47" rx="7" stroke="none" fill="#E8F1FF" stroke-width="1.6"/>
+<text x="590" y="270.9" text-anchor="middle" font-size="18.5" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Parse the year and month. Use 1 April through 30 April, inclusive.</text>
+<rect x="619.79421875" y="302" width="370.41156249999995" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="805.0" y="323.57" text-anchor="middle" font-size="19" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Select headers by seller and invoice date</text>
+<polyline points="590,338 1020,338" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.3" marker-end="url(#arrow20559A)"/>
+<rect x="28" y="367" width="1124" height="47" rx="7" stroke="none" fill="#DDF5EF" stroke-width="1.6"/>
+<text x="590" y="396.9" text-anchor="middle" font-size="18.5" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Only ISSUED and PAID qualify. Count each invoice once and sum its subtotal and three GST amounts.</text>
+<rect x="711.67703125" y="428" width="186.6459375" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="805.0" y="449.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">One aggregate row</text>
+<polyline points="1020,464 590,464" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="213.5709375" y="491" width="322.858125" height="31" rx="0" stroke="none" fill="#FFFFFF" stroke-width="1.6"/>
+<text x="375.0" y="512.57" text-anchor="middle" font-size="19" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">200   Count, pre-tax sales and GST</text>
+<polyline points="590,527 160,527" fill="none" stroke="#51667A" stroke-linejoin="round" stroke-width="2.3" stroke-dasharray="8 7" marker-end="url(#arrow51667A)"/>
+<rect x="28" y="556" width="1124" height="47" rx="7" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590" y="585.9" text-anchor="middle" font-size="18.5" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Changing the invoice to PAID in May keeps the sale in April. Cancelling an issued bill removes it from April.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="706" viewBox="0 0 1180 706" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow006D65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#006D65" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow61458F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#61458F" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">One bill, two GST treatments</title>
+<desc id="desc">Both buyers owe the same total. With a local buyer, the odd paisa goes to CGST. With an interstate buyer, the whole tax goes to IGST.</desc>
+<rect width="1180" height="706" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">One bill, two GST treatments</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  WORKED EXAMPLE</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="28" y="105" width="530" height="117" rx="11" stroke="#20559A" fill="#E8F1FF" stroke-width="1.7"/>
+<text x="293.0" y="142.46" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">2 laptops × 50,000</text>
+<text x="293.0" y="174.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">10% discount brings the line to 90,000</text>
+<text x="293.0" y="200.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">18% GST = 16,200.00</text>
+<rect x="622" y="105" width="530" height="117" rx="11" stroke="#20559A" fill="#E8F1FF" stroke-width="1.7"/>
+<text x="887.0" y="142.46" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">5 mice × 499</text>
+<text x="887.0" y="174.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">No discount on 2,495</text>
+<text x="887.0" y="200.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">5% GST = 124.75</text>
+<polyline points="293,223 293,261" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow20559A)"/>
+<polyline points="887,223 887,261" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow20559A)"/>
+<rect x="28" y="263" width="1124" height="67" rx="8" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590.0" y="303.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Taxable subtotal     92,495.00                       Total GST     16,324.75</text>
+<text x="590" y="371.92" text-anchor="middle" font-size="20" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Does the buyer’s state match the seller’s state?</text>
+<polyline points="293,332 293,404" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<polyline points="887,332 887,404" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="28" y="406" width="530" height="123" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="293.0" y="446.46" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Yes   /   MH to MH</text>
+<text x="293.0" y="478.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">CGST   8,162.38         SGST   8,162.37</text>
+<text x="293.0" y="504.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">For the mice, 62.38 + 62.37 = 124.75</text>
+<rect x="622" y="406" width="530" height="123" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="887.0" y="446.46" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">No   /   MH to KA</text>
+<text x="887.0" y="478.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">IGST   16,324.75</text>
+<text x="887.0" y="504.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">The local components both equal zero</text>
+<polyline points="293,531 293,570" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<polyline points="887,531 887,570" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="28" y="572" width="1124" height="103" rx="11" stroke="#142F48" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="590.0" y="616.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Grand total    1,08,820.00</text>
+<text x="590.0" y="648.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">92,495.00 + 16,324.75 = 1,08,819.75      •      Round once to the nearest rupee      •      roundOff = +0.25</text>
+</svg>

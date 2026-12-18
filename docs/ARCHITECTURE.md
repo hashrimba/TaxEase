@@ -1,95 +1,52 @@
-# How TaxEase works
+# TaxEase Architecture
 
-A single Spring Boot application has three features. Each owns its controllers, services, entities, repositories and DTOs. The `common` package contains the state-code constraint, error handling and OpenAPI settings.
+[Home](../README.md) · [API Guide](API.md) · [Data Model](DATA-MODEL.md) · [Java Classes](CLASSES.md) · [Sequences](SEQUENCES.md)
 
-![Request flow from Postman through security and JPA to MySQL](architecture.png)
+TaxEase is a modular monolith split into `auth`, `invoice`, `tax`, and `common` packages. Each feature owns its `controller`, `service`, `entity`, `repository`, and `dto` subpackages (`auth` also has `security`).
 
-Open [the editable drawing](TaxEase.excalidraw) in Excalidraw. The four Mermaid diagrams below use standard Markdown fences. They can be edited in this file.
+![Request flow through Spring Security and MVC to MySQL](diagrams/system.svg)
 
-## 1. How a request gets through
+[Open full size](diagrams/system.svg) · [Excalidraw source](diagrams/system.excalidraw)
 
-```mermaid
-flowchart TD
-    C[Client] --> F{Signup or login?}
-    F -- Yes --> A[Account controller]
-    F -- No --> J{Signed, unexpired and active JWT?}
-    J -- No --> E[401 JSON error]
-    J -- Yes --> U[Authenticated user ID]
-    U --> R[Controller and request validation]
-    A --> S[Feature service]
-    R --> S
-    S --> B[Business rules and calculators]
-    S --> D[Spring Data repositories]
-    D --> M[(MySQL)]
-    S --> O[Response DTO]
-```
+## Request Handling
 
-Spring Security derives the user ID from the token. Clients never supply an owner ID. For example, the invoice query checks both the invoice ID and user ID. Either a missing invoice or a different owner produces the same 404.
+- **Public routes**: `POST /api/auth/signup`, `POST /api/auth/login`, `/v3/api-docs/**`, `/swagger-ui/**`, `/actuator/health/**`, and `/actuator/info` (plus `/h2-console/**` when `mode=h2`).
+- **Protected routes**: require `Authorization: Bearer <accessToken>`. `JwtConfiguration` validates signature, issuer, expiry, and `RevokedTokenValidator` (`revoked_tokens` table).
+- **Principal extraction**: `SecurityConfiguration` converts the JWT `sub` claim into `UserAuthenticationToken` (`Long userId`). Services scope every query by `ownerId`, returning `404` on missing or foreign invoices so IDs are not leaked.
+- **Error contract**: `ApiExceptionHandler` maps validation, JSON parse, and `ApiException` failures to `{ timestamp, status, error, message, path }`.
 
-## 2. How two requests avoid the same number
+## Invoice Number Allocation
 
-```mermaid
-sequenceDiagram
-    actor Seller
-    participant API as InvoiceController
-    participant S as InvoiceService
-    participant DB as MySQL
-    Seller->>API: POST /api/invoices
-    API->>S: create(userId, validated request)
-    S->>DB: Lock seller row for this transaction
-    S->>DB: Read or create counter for owner and financial year
-    S->>S: Allocate number and calculate GST by item
-    S->>DB: Save next sequence, invoice and items
-    DB-->>S: Commit and release lock
-    S-->>API: Invoice response with item IDs
-    API-->>Seller: 201 Created
-```
+![Concurrent invoice creation locking the seller row](diagrams/invoice-race.svg)
 
-The seller already exists even for a first invoice. A second request for that seller waits for the first transaction. A failure rolls back the number and the invoice together. Another seller has a separate counter.
+- Format: `INV-<FY>-<0001>` per user (financial year runs April–March; `2026-03-31` -> `2025-26`, `2026-04-01` -> `2026-27`).
+- `InvoiceService.create` locks the seller (`app_users`) with a pessimistic write lock before reading/creating the `invoice_counters` row, preventing duplicate numbers under concurrent requests. Any failure rolls back both the invoice and the sequence increment.
 
-## 3. When an invoice can change
+## GST Split and Rounding
 
-```mermaid
-stateDiagram-v2
-    [*] --> DRAFT
-    DRAFT --> DRAFT: Edit within financial year
-    DRAFT --> [*]: Delete
-    DRAFT --> ISSUED: Issue
-    ISSUED --> PAID: Record payment
-    ISSUED --> CANCELLED: Cancel
-```
+![GST split and per-item rounding flow](diagrams/gst.svg)
 
-Only issued and paid invoices contribute to monthly sales. A cancellation removes the invoice from its original month's summary. Deleting a draft keeps its old number reserved.
+- Every money value uses `BigDecimal` with `RoundingMode.HALF_UP` to 2 decimals.
+- Per item: `gstAmount = round(taxableValue * gstRate / 100)`.
+  - **Intra-state** (`sellerStateCode == customerStateCode`): `CGST = round(gstAmount / 2)`, `SGST = gstAmount - CGST`.
+  - **Inter-state**: `IGST = gstAmount`, `CGST = 0`, `SGST = 0`.
+- Totals: `grandTotal = round(subTotal + all GST)` to nearest rupee (`0` decimals); `roundOff = grandTotal - rawTotal`.
 
-## 4. What the database remembers
+## Invoice Lifecycle and Monthly Sales
 
-```mermaid
-erDiagram
-    APP_USERS ||--o{ INVOICES : owns
-    APP_USERS ||--o{ INVOICE_COUNTERS : allocates
-    INVOICES ||--|{ INVOICE_ITEMS : contains
-    APP_USERS ||--o{ TAX_CALCULATIONS : saves
-    TAX_CALCULATIONS ||--|{ TAX_CALCULATION_SLABS : records
-    APP_USERS ||--o{ REFRESH_TOKENS : receives
-    REVOKED_TOKENS {
-        string jti PK
-        datetime expires_at
-    }
-    INVOICE_COUNTERS {
-        bigint owner_id FK
-        string financial_year
-        int next_sequence
-    }
-```
+![Invoice state transitions](diagrams/invoice-state.svg)
 
-A revoked JWT ID needs only an expiry time. The refresh row contains a digest and the ID of its paired access token. Tax history stores each slab's inputs and result, so a future change to the calculator leaves previous responses intact.
+- Allowed transitions: `DRAFT -> ISSUED -> PAID`, or `ISSUED -> CANCELLED`.
+- Only `DRAFT` invoices can be edited (`PUT`) or deleted (`DELETE`). Editing an `ISSUED` invoice returns `409`.
+- `GET /api/invoices/summary?month=YYYY-MM` aggregates only `ISSUED` and `PAID` invoices.
 
-## Where to start reading
+## Annual Income Tax
 
-| Question | First class to open | Follow it to |
-| --- | --- | --- |
-| What verifies a token? | `SecurityConfiguration` | `JwtConfiguration` and `RevokedTokenValidator` |
-| What happens after a bad password? | `AuthService.login` | `User.recordFailedAttempt` |
-| Where does the final rupee come from? | `InvoiceService.create` | `InvoiceCalculator.calculate` |
-| How do the tax bands work? | `TaxService.calculate` | `TaxCalculator.calculateSlabs` |
-| What does a client see when input is wrong? | `ApiExceptionHandler` | `ApiError` |
+![Progressive income tax bands and rebate](diagrams/annual-tax.svg)
+
+- `totalIncome = grossSalary + otherIncome`
+- `taxableIncome = max(0, totalIncome - 75,000)`
+- Progressive 7-slab tax (`0%` up to 4L, `5%` 4–8L, `10%` 8–12L, `15%` 12–16L, `20%` 16–20L, `25%` 20–24L, `30%` above 24L).
+- Rebate: if `taxableIncome <= 12,00,000`, tax after rebate becomes `0`.
+- `cess = 4%` of tax after rebate; `totalTax = taxAfterRebate + cess`; `monthlyTds = totalTax / 12`; `effectiveTaxRate = totalTax / totalIncome * 100`.
+- Each calculation and its 7 slab snapshots are persisted to `tax_calculations` and `tax_calculation_slabs`.

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="774" viewBox="0 0 1180 774" role="img" aria-labelledby="title desc">
+<defs>
+<marker id="arrow006D65" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#006D65" stroke-width="1.5"/></marker>
+<marker id="arrow20559A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#20559A" stroke-width="1.5"/></marker>
+<marker id="arrow61458F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#61458F" stroke-width="1.5"/></marker>
+</defs>
+<title id="title">Where the relief amount comes from</title>
+<desc id="desc">Gross salary of 12,80,000 with no other income gives taxable income of 12,05,000. Slab tax and cess total 63,180. The optional relief caps the final amount at 5,000.</desc>
+<rect width="1180" height="774" rx="14" fill="#FFFFFF"/>
+<rect x="28" y="26" width="7" height="32" rx="0" stroke="none" fill="#006D65" stroke-width="1.6"/>
+<text x="49" y="51.69" text-anchor="start" font-size="28" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Where the relief amount comes from</text>
+<text x="1150" y="48.54" text-anchor="end" font-size="16" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">TAXEASE  /  WORKED EXAMPLE</text>
+<polyline points="28,78 1152,78" fill="none" stroke="#BBCCD9" stroke-linejoin="round" stroke-width="1"/>
+<rect x="28" y="103" width="1124" height="58" rx="8" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590.0" y="138.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Salary   12,80,000       +       Other income   0       −       Deduction   75,000       =       Taxable income   12,05,000</text>
+<text x="28" y="202.54" text-anchor="start" font-size="16" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">PORTION IN EACH OCCUPIED BAND</text>
+<text x="1152" y="202.88" text-anchor="end" font-size="17" fill="#51667A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">The remaining three bands contribute zero.</text>
+<rect x="28" y="225" width="269" height="99" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="162.5" y="267.96" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">4,00,000 at 0%</text>
+<text x="162.5" y="299.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Tax   0</text>
+<polyline points="162,326 162,366" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="313" y="225" width="269" height="99" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="447.5" y="267.96" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">4,00,000 at 5%</text>
+<text x="447.5" y="299.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Tax   20,000</text>
+<polyline points="447,326 447,366" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="598" y="225" width="269" height="99" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="732.5" y="267.96" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">4,00,000 at 10%</text>
+<text x="732.5" y="299.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Tax   40,000</text>
+<polyline points="732,326 732,366" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="883" y="225" width="269" height="99" rx="11" stroke="#61458F" fill="#F1ECFC" stroke-width="1.7"/>
+<text x="1017.5" y="267.96" text-anchor="middle" font-size="23" fill="#61458F" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">5,000 at 15%</text>
+<text x="1017.5" y="299.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Tax   750</text>
+<polyline points="1017,326 1017,366" fill="none" stroke="#61458F" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow61458F)"/>
+<rect x="28" y="368" width="1124" height="103" rx="11" stroke="#142F48" fill="#FFFFFF" stroke-width="1.7"/>
+<text x="590.0" y="412.96" text-anchor="middle" font-size="23" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Slab tax   60,750      +      Cess   2,430      =      63,180</text>
+<text x="590.0" y="444.57" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Taxable income exceeds 12,00,000. The rebate is zero and cess applies at 4%.</text>
+<polyline points="293,473 293,519" fill="none" stroke="#20559A" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow20559A)"/>
+<polyline points="887,473 887,519" fill="none" stroke="#006D65" stroke-linejoin="round" stroke-width="2.4" marker-end="url(#arrow006D65)"/>
+<rect x="28" y="521" width="530" height="135" rx="11" stroke="#20559A" fill="#E8F1FF" stroke-width="1.7"/>
+<text x="293.0" y="567.46" text-anchor="middle" font-size="23" fill="#20559A" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Default   /   63,180</text>
+<text x="293.0" y="599.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">The full amount is payable.</text>
+<text x="293.0" y="625.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Monthly TDS   5,265.00</text>
+<rect x="622" y="521" width="530" height="135" rx="11" stroke="#006D65" fill="#DDF5EF" stroke-width="1.7"/>
+<text x="887.0" y="567.46" text-anchor="middle" font-size="23" fill="#006D65" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Relief enabled   /   5,000</text>
+<text x="887.0" y="599.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Excess income caps the bill. Relief is 58,180.</text>
+<text x="887.0" y="625.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="400">Monthly TDS   416.67</text>
+<rect x="28" y="689" width="1124" height="55" rx="8" stroke="none" fill="#E8EFF5" stroke-width="1.6"/>
+<text x="590.0" y="723.07" text-anchor="middle" font-size="19" fill="#142F48" xml:space="preserve" font-family="Arial, Liberation Sans, sans-serif" font-weight="700">Running both requests saves two estimates and fourteen slab rows. The original cess remains visible in each result.</text>
+</svg>
