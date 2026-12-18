@@ -27,7 +27,8 @@ public class SecurityConfiguration {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> {
                     authorize.requestMatchers("/api/auth/signup", "/api/auth/login",
-                            "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
+                            "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
+                            "/actuator/health", "/actuator/health/**", "/actuator/info").permitAll();
                     if (h2Mode) {
                         authorize.requestMatchers("/h2-console/**").permitAll();
                     }
