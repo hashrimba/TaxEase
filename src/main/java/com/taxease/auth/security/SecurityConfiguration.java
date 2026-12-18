@@ -26,7 +26,8 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> {
-                    authorize.requestMatchers("/api/auth/signup", "/api/auth/login").permitAll();
+                    authorize.requestMatchers("/api/auth/signup", "/api/auth/login",
+                            "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
                     if (h2Mode) {
                         authorize.requestMatchers("/h2-console/**").permitAll();
                     }

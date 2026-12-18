@@ -6,6 +6,7 @@ import com.taxease.auth.dto.RefreshRequest;
 import com.taxease.auth.dto.SignupRequest;
 import com.taxease.auth.dto.UserResponse;
 import com.taxease.auth.service.AuthService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import java.time.Instant;
 import org.springframework.http.HttpStatus;
@@ -28,11 +29,13 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
+    @SecurityRequirements
     public ResponseEntity<UserResponse> signup(@Valid @RequestBody SignupRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.signup(request));
     }
 
     @PostMapping("/login")
+    @SecurityRequirements
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
